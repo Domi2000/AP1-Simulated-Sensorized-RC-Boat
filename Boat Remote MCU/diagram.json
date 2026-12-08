@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "author": "Santiago Guarin - ELN0008 Sprint 2 REV1",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 24.04, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "speedup",
+      "top": -61,
+      "left": 153.6,
+      "attrs": { "color": "green", "label": "SPEED +", "key": "1", "bounce": "0" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "speeddown",
+      "top": 15.8,
+      "left": 153.6,
+      "attrs": { "color": "red", "label": "SPEED -", "key": "2", "bounce": "0", "xray": "" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "left",
+      "top": 95,
+      "left": 154.8,
+      "attrs": { "color": "blue", "label": "LEFT", "key": "3", "bounce": "0" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "right",
+      "top": 175,
+      "left": 154.8,
+      "attrs": { "color": "yellow", "label": "RIGHT", "key": "4", "bounce": "0" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "interval",
+      "top": 255.8,
+      "left": 153.6,
+      "attrs": { "color": "white", "label": "INTERVAL", "key": "5", "bounce": "0" }
+    },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "rgb",
+      "top": -120.8,
+      "left": -18.1,
+      "attrs": { "common": "cathode" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rgbres1",
+      "top": -48.85,
+      "left": -76.8,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rgbres2",
+      "top": -34.45,
+      "left": -76.8,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rgbres3",
+      "top": -15.25,
+      "left": -76.8,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled",
+      "top": 166.34,
+      "left": -95.77,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-serial-port",
+      "id": "serial",
+      "top": 0,
+      "left": 0,
+      "attrs": { "baud": "9600" }
+    }
+  ],
+  "connections": [
+    [ "esp:22", "speedup:1.l", "green", [ "h9.6", "v-98", "h19.2" ] ],
+    [ "esp:21", "speeddown:1.l", "green", [ "h28.8", "v-49" ] ],
+    [ "esp:19", "left:1.l", "green", [ "h28.8", "v12" ] ],
+    [ "esp:18", "right:1.l", "green", [ "h19.2", "v83", "h10.8" ] ],
+    [ "esp:23", "interval:1.l", "green", [] ],
+    [ "rgb:COM", "speedup:2.r", "black", [ "h45", "v-65", "h195.1", "v102.8" ] ],
+    [ "speedup:2.r", "speeddown:2.r", "black", [ "h20", "v80", "h-20" ] ],
+    [ "speeddown:2.r", "left:2.r", "black", [ "h20", "v80", "h-20" ] ],
+    [ "left:2.r", "right:2.r", "black", [ "h20", "v80", "h-20" ] ],
+    [ "right:2.r", "interval:2.r", "black", [ "h20", "v80", "h-20" ] ],
+    [ "esp:25", "rgbres1:1", "red", [ "h-124.65", "v-148.8" ] ],
+    [ "rgbres1:2", "rgb:R", "red", [] ],
+    [ "rgbres2:2", "rgb:G", "green", [] ],
+    [ "esp:27", "rgbres3:1", "blue", [ "h-105.45", "v-134.4" ] ],
+    [ "rgbres3:2", "rgb:B", "blue", [] ],
+    [ "rgb:COM", "esp:GND.1", "black", [ "h0.1", "v268.4" ] ],
+    [ "rgbres2:1", "esp:26", "green", [ "h-9.6", "v192" ] ],
+    [ "esp:32", "oled:SDA", "green", [ "h-28.8" ] ],
+    [ "esp:33", "oled:SCL", "yellow", [ "h-48" ] ],
+    [ "esp:3V3", "oled:VCC", "red", [ "h-67.2" ] ],
+    [ "esp:GND.1", "oled:GND", "black", [ "h-86.4" ] ],
+    ["esp:16", "serial:TX", "", []],
+    ["esp:17", "serial:RX", "", []]
+  ],
+  "serialMonitor": { "display": "always", "newline": "lf" },
+  "dependencies": {}
+}
