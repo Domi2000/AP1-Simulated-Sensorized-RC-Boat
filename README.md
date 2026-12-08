@@ -3,7 +3,7 @@
 This projects simulates a sensorized RC boat equipped to take sensor readings and calculate concentration in ppb of three pesticides: atrazine, chlorpyrifos, and imidacloprid, with simulated datalogging as well as a live dashboard application that can be run to visualize simulated sample data. The project includes simulated MCU modules for the sensor and GPS system, the remote control, and the control system- which handles received controls pertaining to the movement of the boat itself.
 
 # Wokwi Links
-- Sensor System MCU (arduino Uno): https://wokwi.com/projects/481340970198153217
+- Sensor System MCU (arduino Uno): https://wokwi.com/projects/482868616070623233
 - Remote (esp32): https://wokwi.com/projects/482238802458097665
 - Control System MCU (esp32): https://wokwi.com/projects/482863047541772289
 
