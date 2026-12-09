@@ -49,10 +49,15 @@ to start the frontend, which can then be opened at the provided URL (displayed i
 
 # Credits
 Integration, Dashboard, and Datalogging: Dominique and Xingjian
+
 Remote Control, Boat Movement and Power: Santiago and Benjamin
+
 Conductometry Sensor: Cole and Adrianna
+
 Fluorescence Quenching Sensor: George
+
 Voltammetry Sensor: Sanjeevi and Mackenzie
+
 GPS and Peristaltic Pump: Ephrem and German
 
 
